@@ -1,0 +1,42 @@
+.ms-icon{vertical-align:-.21em;margin-right:6px;flex:none}
+.ms-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.guide-float{position:fixed;right:20px;bottom:max(36px,env(safe-area-inset-bottom));z-index:45;width:54px;height:54px;padding:0;border-radius:50%;border:1px solid #aeecff;color:white;background:radial-gradient(circle at 28% 8%,#24c7db,#086acd 61%,#3640b6);box-shadow:0 0 0 5px #31caff22,0 6px 20px #04193955;display:grid;place-items:center}
+button.guide-float:hover{filter:brightness(1.13)}
+button.guide-float .ms-icon{width:30px;height:30px;margin:0}
+dialog.voice-guide{position:fixed;inset:auto 18px 32px auto;margin:0;box-sizing:border-box;width:min(420px,calc(100vw - 36px));max-height:88dvh;overflow:auto;padding:20px;background:var(--bg-1);color:var(--text-0);border:1px solid var(--line-strong);border-radius:20px;box-shadow:0 16px 62px #0004;font:16px/1.55 "Microsoft YaHei",sans-serif}
+.voice-guide::backdrop{background:#07142c55}
+.voice-guide :is(header,footer,form){display:flex;align-items:center;gap:6px}
+.voice-guide header{justify-content:space-between}
+.voice-guide h2{font-size:19px;margin:0}
+.voice-guide h2 svg{color:var(--accent);width:22px;height:22px}
+.voice-guide button,.voice-guide #vg-query{border-radius:10px;padding:8px;background:var(--bg-2);color:inherit;font:inherit;border:1px solid var(--line-strong);min-height:42px}
+.voice-guide #vg-query{min-width:0;flex:1;padding-inline:12px}
+.voice-guide button{min-width:42px}
+.voice-guide :is(header,form) svg:only-child{margin:0}
+.voice-guide button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:var(--accent)}
+.voice-guide button[type=submit]{background:#0865be;color:white}
+.voice-guide footer,.voice-guide form{flex-wrap:wrap}
+.voice-guide footer{margin:16px 0 8px}
+.voice-guide footer button,.voice-guide header button{font-size:14px;background:transparent;border-color:transparent}
+.voice-guide details{font-size:14px;color:var(--text-1);border-top:1px solid var(--line);padding-top:10px}
+.voice-guide summary,.space-card summary,.home-retrieval summary{cursor:pointer}
+.voice-guide details label{display:block;margin-top:8px}
+.vg-results button{display:block;width:100%;margin-top:8px;text-align:left}
+button.guide-float:focus-visible,.voice-guide :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.home-entry .entry-card{flex-direction:row;align-items:center;gap:12px}
+.entry-card .ms-icon{color:var(--accent);width:26px;height:26px;margin:0}
+.space-card details{overflow-wrap:anywhere}
+@media(max-width:1000px){nav .ms-icon{display:none}button.guide-float{width:46px;height:46px;right:12px}}
+@media(max-width:490px){dialog.voice-guide{padding:14px}.voice-guide footer button{padding:4px}.voice-guide footer{gap:2px}}
+
+.guide-float:has(+dialog[open]){opacity:0}
+.ms-speech:has(details[open])>p{display:none}
+.ms-speech summary{cursor:pointer;color:var(--accent);margin-top:6px}
+body:has(.sens-stage) .acc-entry{display:none}
+@media(min-width:901px){
+  body:has(.zone-right) button.guide-float{right:340px;bottom:62px}
+  body:has(.sens-stage) button.guide-float{right:calc(42.5% + 18px);bottom:48px}
+}
+@media(max-width:900px){
+  body:has(.sens-stage) button.guide-float{bottom:auto;top:32%;right:12px}
+}

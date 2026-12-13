@@ -1,0 +1,447 @@
+{
+  "schema_version": "0.1.0",
+  "id": "DEMO01",
+  "name": "模拟图书馆",
+  "is_real_place": false,
+  "coordinate_system": {
+    "kind": "image_pixel",
+    "unit": "px",
+    "meters_per_unit": null,
+    "y_axis": "down",
+    "origin_note": null,
+    "north_reference": "unknown"
+  },
+  "floors": [
+    {
+      "id": "f1",
+      "name": "一层",
+      "level": 0,
+      "elevation_m": null,
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "verified"
+    }
+  ],
+  "spaces": [
+    {
+      "verified_fields": [],
+      "id": "r0",
+      "name": "入口大厅",
+      "kind": "room",
+      "floor_id": "f1",
+      "suppressed": false,
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 180.0,
+            "y": 0.0
+          },
+          {
+            "x": 180.0,
+            "y": 140.0
+          },
+          {
+            "x": 0.0,
+            "y": 140.0
+          }
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "verified"
+    },
+    {
+      "verified_fields": [],
+      "id": "r1",
+      "name": "图书借阅区",
+      "kind": "room",
+      "floor_id": "f1",
+      "suppressed": false,
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 180.0,
+            "y": 0.0
+          },
+          {
+            "x": 360.0,
+            "y": 0.0
+          },
+          {
+            "x": 360.0,
+            "y": 140.0
+          },
+          {
+            "x": 180.0,
+            "y": 140.0
+          }
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "verified"
+    },
+    {
+      "verified_fields": [],
+      "id": "r2",
+      "name": "休息区",
+      "kind": "room",
+      "floor_id": "f1",
+      "suppressed": false,
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0.0,
+            "y": 140.0
+          },
+          {
+            "x": 180.0,
+            "y": 140.0
+          },
+          {
+            "x": 180.0,
+            "y": 280.0
+          },
+          {
+            "x": 0.0,
+            "y": 280.0
+          }
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "verified"
+    },
+    {
+      "verified_fields": [],
+      "id": "r3",
+      "name": "自习室",
+      "kind": "room",
+      "floor_id": "f1",
+      "suppressed": false,
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 180.0,
+            "y": 140.0
+          },
+          {
+            "x": 360.0,
+            "y": 140.0
+          },
+          {
+            "x": 360.0,
+            "y": 280.0
+          },
+          {
+            "x": 180.0,
+            "y": 280.0
+          }
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "verified"
+    }
+  ],
+  "walls": [
+    {
+      "verified_fields": [],
+      "id": "W1",
+      "name": null,
+      "floor_id": "f1",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 177.0,
+            "y": 0.0
+          },
+          {
+            "x": 183.0,
+            "y": 0.0
+          },
+          {
+            "x": 183.0,
+            "y": 280.0
+          },
+          {
+            "x": 177.0,
+            "y": 280.0
+          }
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "ai_proposed"
+    },
+    {
+      "verified_fields": [],
+      "id": "W2",
+      "name": null,
+      "floor_id": "f1",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0.0,
+            "y": 137.0
+          },
+          {
+            "x": 360.0,
+            "y": 137.0
+          },
+          {
+            "x": 360.0,
+            "y": 143.0
+          },
+          {
+            "x": 0.0,
+            "y": 143.0
+          }
+        ]
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "ai_proposed"
+    }
+  ],
+  "openings": [
+    {
+      "verified_fields": [],
+      "id": "D1",
+      "name": null,
+      "kind": "door",
+      "floor_id": "f1",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 177.0,
+            "y": 57.0
+          },
+          {
+            "x": 183.0,
+            "y": 57.0
+          },
+          {
+            "x": 183.0,
+            "y": 83.0
+          },
+          {
+            "x": 177.0,
+            "y": 83.0
+          }
+        ]
+      },
+      "wall_id": "W1",
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "ai_proposed"
+    },
+    {
+      "verified_fields": [],
+      "id": "D2",
+      "name": null,
+      "kind": "door",
+      "floor_id": "f1",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 77.0,
+            "y": 137.0
+          },
+          {
+            "x": 103.0,
+            "y": 137.0
+          },
+          {
+            "x": 103.0,
+            "y": 143.0
+          },
+          {
+            "x": 77.0,
+            "y": 143.0
+          }
+        ]
+      },
+      "wall_id": "W2",
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "ai_proposed"
+    },
+    {
+      "verified_fields": [],
+      "id": "D3",
+      "name": null,
+      "kind": "door",
+      "floor_id": "f1",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 257.0,
+            "y": 137.0
+          },
+          {
+            "x": 283.0,
+            "y": 137.0
+          },
+          {
+            "x": 283.0,
+            "y": 143.0
+          },
+          {
+            "x": 257.0,
+            "y": 143.0
+          }
+        ]
+      },
+      "wall_id": "W2",
+      "provenance": {
+        "kind": "synthetic",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "人工构造测试数据（非真实场所）"
+      },
+      "verification": "ai_proposed"
+    }
+  ],
+  "facilities": [],
+  "connectors": [
+    {
+      "verified_fields": [],
+      "id": "conn_D1",
+      "kind": "door",
+      "floor_id": "f1",
+      "from_space_id": "r0",
+      "to_space_id": "r1",
+      "position": {
+        "x": 180.0,
+        "y": 70.0
+      },
+      "width_m": null,
+      "candidate_connected": true,
+      "traversable": null,
+      "accessible": null,
+      "provenance": {
+        "kind": "ai_inference",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "由门洞 D1 推导：所属墙 W1（V 向，墙体整体长轴），两侧探针距离 [4.0, 8.0, 14.0, 22.0] 结果一致 → r0 / r1；开口长度 26.0 坐标单位（无比例尺，不等于米）"
+      },
+      "verification": "ai_proposed"
+    },
+    {
+      "verified_fields": [],
+      "id": "conn_D2",
+      "kind": "door",
+      "floor_id": "f1",
+      "from_space_id": "r0",
+      "to_space_id": "r2",
+      "position": {
+        "x": 90.0,
+        "y": 140.0
+      },
+      "width_m": null,
+      "candidate_connected": true,
+      "traversable": null,
+      "accessible": null,
+      "provenance": {
+        "kind": "ai_inference",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "由门洞 D2 推导：所属墙 W2（H 向，墙体整体长轴），两侧探针距离 [4.0, 8.0, 14.0, 22.0] 结果一致 → r0 / r2；开口长度 26.0 坐标单位（无比例尺，不等于米）"
+      },
+      "verification": "ai_proposed"
+    },
+    {
+      "verified_fields": [],
+      "id": "conn_D3",
+      "kind": "door",
+      "floor_id": "f1",
+      "from_space_id": "r1",
+      "to_space_id": "r3",
+      "position": {
+        "x": 270.0,
+        "y": 140.0
+      },
+      "width_m": null,
+      "candidate_connected": true,
+      "traversable": null,
+      "accessible": null,
+      "provenance": {
+        "kind": "ai_inference",
+        "source_url": null,
+        "retrieved_at": null,
+        "license": null,
+        "note": "由门洞 D3 推导：所属墙 W2（H 向，墙体整体长轴），两侧探针距离 [4.0, 8.0, 14.0, 22.0] 结果一致 → r1 / r3；开口长度 26.0 坐标单位（无比例尺，不等于米）"
+      },
+      "verification": "ai_proposed"
+    }
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "source_url": null,
+    "retrieved_at": null,
+    "license": null,
+    "note": "人工构造测试数据（非真实场所）"
+  }
+}
