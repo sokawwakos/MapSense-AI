@@ -1,6 +1,7 @@
 """Single-origin web deployment. One process, isolated visitor workspaces."""
 from collections import deque
 from pathlib import Path
+import logging
 import os
 import secrets
 import time
@@ -13,6 +14,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from .main import app
 from .spatial import maps_store
 
+logging.getLogger("httpx").setLevel(logging.WARNING)
 ROOT = Path(__file__).resolve().parents[2]
 BASE = Path(os.getenv("MAPSENSE_STORAGE", ROOT / "data" / "visitors"))
 work = deque()

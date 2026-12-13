@@ -978,3 +978,15 @@ def _guide_settings():
         "deepseek_model_enabled": False, "ai_request_timeout": 12,
     })
     return cfg
+
+class VerifiedQuery(SensoryAskRequest):
+    parsed: QaIntentResult
+
+
+@app.post("/api/maps/{map_id}/sensory/resolve")
+def resolve_query(map_id: str, req: VerifiedQuery) -> dict[str, object]:
+    """Treat every browser-provided intent as untrusted. Only return map evidence."""
+    doc = _load(map_id)
+    p = sensory.perceive(doc, _observer_from(doc, req))
+    parsed = req.parsed.model_copy(update={"reason": None})
+    return spatial_qa.answer(doc, parsed, p, req.question)

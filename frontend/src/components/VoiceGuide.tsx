@@ -22,6 +22,43 @@ export default function VoiceGuide() {
   const [matches,setMatches] = useState<SpaceItem[]>([]);
   const [message,setMessage] = useState(intro);
   const [ai,setAI] = useState(false);
+  const personalKey=useRef<HTMLInputElement>(null);
+  const [waiting,setWaiting]=useState(false);
+  async function askPersonal(){
+    const key=personalKey.current?.value.trim();
+    if(!key || !query.trim()){tell("请先填写问题和自己的 API Key。");return;}
+    if(waiting)return;
+    const route=parseRoute(location.hash);
+    const id=route.name==="user"||route.name==="pro"?route.mapId:items.length===1?items[0].map.id:null;
+    if(!id){tell("请先打开一张地图。");return;}
+    const current=++ticket.current;
+    const active=()=>dialog.current?.open && current===ticket.current;
+    const here=guide.observer?.map_id===id?guide.observer.observer:null;
+    setWaiting(true);tell("正在理解问题…");
+    try{
+      const doc=await fetchMap(id);
+      if(!active())return;
+      const rooms=doc.spaces.filter(s=>!s.suppressed).slice(0,120).map(s=>[s.id,s.name,s.kind]);
+      const facilities=doc.facilities.slice(0,100).map(x=>[x.id,x.name,x.kind]);
+      const r=await fetch("https://api.deepseek.com/chat/completions",{
+        method:"POST",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",
+        signal:AbortSignal.timeout(24000),headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},
+        body:JSON.stringify({model:"deepseek-flash",thinking:{type:"disabled"},max_tokens:300,
+          response_format:{type:"json_object"},messages:[
+          {role:"system",content:"只将问题归类为 JSON 对象。intent 取 current 当前位置、neighbors 相邻、direction 目标方位、describe 介绍、path 路线、facility 设施或 unsupported。仅按清单填 space_id、to_space_id（路线终点）、facility_id，未用字段省略。绝不推断实时状态、设施或通行。"},
+          {role:"user",content:JSON.stringify({rooms,facilities,here:here?.space_id,question:query.slice(0,500)})}]})});
+      if(!active())return;
+      if(!r.ok){tell("DeepSeek 请求未成功，请检查密钥、余额和网络。");return;}
+      const parsed=JSON.parse((await r.json()).choices[0].message.content);
+      const answer=await fetch("/api/maps/"+encodeURIComponent(id)+"/sensory/resolve",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({parsed,question:query.slice(0,500),space_id:here?.space_id,heading_deg:here?.heading_deg??0})});
+      if(!answer.ok)throw Error();
+      const result=await answer.json();
+      if(active())tell(result.speech);
+    }catch{if(active())tell("无法核实回答，请使用地图向导或检查网络。");}
+    finally{setWaiting(false);if(personalKey.current)personalKey.current.value="";}
+  }
   const [audio,setAudio] = useState(true);
   const [failed,setFailed] = useState(false);
   const target = useRef<{map:string;room:string;origin?:string}>();
@@ -191,7 +228,7 @@ export default function VoiceGuide() {
     });
   }
   return <><button className="guide-float guide-entry" aria-label="AI 空间向导" aria-haspopup="dialog" aria-keyshortcuts="Alt+Shift+V" title="AI 空间向导  Alt + Shift + V" onClick={()=>window.dispatchEvent(new Event("mapsense-guide"))}><Glyph name="assistant"/></button><dialog className="voice-guide" ref={dialog} aria-labelledby="vg-title" aria-describedby="vg-status"
-    onClose={()=>{pending.current=false;ticket.current++;voice.cancel();voice.clear();stopSpeech();if(afterClose.current){read(afterClose.current);afterClose.current="";}}}
+    onClose={()=>{if(personalKey.current)personalKey.current.value="";pending.current=false;ticket.current++;voice.cancel();voice.clear();stopSpeech();if(afterClose.current){read(afterClose.current);afterClose.current="";}}}
     onKeyDown={e=>{if(e.key==="Escape"){e.stopPropagation();stopSpeech();voice.cancel();}}}>
     <header><h2 id="vg-title"><Glyph name="assistant"/>AI 空间向导</h2><button aria-label="关闭向导" title="关闭向导" onClick={()=>dialog.current?.close()}><Glyph name="close"/></button></header>
     <p role="status" id="vg-status">{voice.listening?"正在聆听，再按一次结束":message===intro?<><span aria-hidden="true">想去哪里？也可以问我周围有什么。</span><span className="ms-hidden">{intro}</span></>:message}</p>
@@ -224,8 +261,13 @@ export default function VoiceGuide() {
     <button onClick={()=>read(message)}><Glyph name="repeat"/>重播</button>
     <button onClick={stopSpeech}><Glyph name="stop"/>停止朗读</button>
     </footer>
+    <details><summary>个人 API 设置 · 可选</summary>
+    <p>请先在上方输入问题。仅点击下方按钮时，浏览器会将问题、模拟位置与空间设施清单直接发给 DeepSeek，使用个人额度。密钥在请求结束或关闭向导时清空。请确认获准使用外部模型和相关数据。</p>
+    <input ref={personalKey} type="password" autoComplete="off" aria-label="个人 DeepSeek API Key" placeholder="DeepSeek API Key" style={{width:"100%",padding:10}}/>
+    <button type="button" disabled={waiting} onClick={askPersonal}>用个人额度提问一次</button>
+    </details>
     <details><summary>设置与快捷键{ai?" · DeepSeek 已启用":""}</summary>
-    <label><input style={{display:"inline",width:"auto"}} type="checkbox" checked={ai} onChange={e=>setAI(e.target.checked)}/> 允许 DeepSeek 处理未匹配的指令和地图问答（发送问题和相关空间信息，可能计费）</label>
+    <label><input style={{display:"inline",width:"auto"}} type="checkbox" checked={ai} onChange={e=>setAI(e.target.checked)}/> 允许服务端已配置的 DeepSeek 处理未匹配的指令和地图问答（发送问题和相关空间信息，可能计费）</label>
     <p>Alt + Shift + V 唤起 · Esc 关闭</p></details>
   </dialog></>;
 }
