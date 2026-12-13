@@ -20,3 +20,5 @@ opencv-python-headless>=4.9   # P01 色块地图解析引擎（无第三方权�
 
 # 文件上传（FastAPI 解析 multipart/form-data 依赖）
 python-multipart>=0.0.9
+
+itsdangerous>=2.2

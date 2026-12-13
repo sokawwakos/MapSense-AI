@@ -99,6 +99,7 @@ function directionText(item: { compass: string; direction_reference?: string }) 
 
 /** F12：AI 不可用的原因分类，前端据此区分展示，不再统一显示"数据不足"。 */
 const AI_STATUS_TEXT: Record<NonNullable<SensoryAnswer["ai_status"]>, string> = {
+  local: "地图规则问答",
   unconfigured: "AI 未配置：未设置模型密钥",
   request_failed: "AI 请求失败：模型服务超时或不可达",
   bad_model_output: "AI 返回异常：模型输出无法解析",

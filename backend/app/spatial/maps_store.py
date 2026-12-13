@@ -40,6 +40,14 @@ _PROJECT_ROOT = Path(__file__).resolve().parents[3]
 # 纠错日志目录（测试中可 monkeypatch）
 _DATA_DIR: Path = _PROJECT_ROOT / "data" / "maps"
 
+from contextvars import ContextVar
+visitor_dir = ContextVar("visitor_dir", default=None)
+
+
+def data_dir() -> Path:
+    return visitor_dir.get() or _DATA_DIR
+
+
 # 内置样例地图（随仓库提供，不写入 registry.json）
 _BUILTIN_REGISTRY: dict[str, dict[str, Any]] = {
     "DEMO01": {
@@ -126,7 +134,7 @@ def _apply_floor_attribution(map_id: str, doc: MapDocument) -> MapDocument:
 
 
 def _registry_path() -> Path:
-    return _DATA_DIR / "registry.json"
+    return data_dir() / "registry.json"
 
 
 def _project_relative(path: Path) -> str:
@@ -174,7 +182,7 @@ def _load_registered() -> dict[str, dict[str, Any]]:
 
 
 def _save_registered(maps: dict[str, dict[str, Any]]) -> None:
-    _DATA_DIR.mkdir(parents=True, exist_ok=True)
+    data_dir().mkdir(parents=True, exist_ok=True)
     serialisable = {
         map_id: {
             "engine": entry["engine"],
@@ -272,7 +280,7 @@ class CorrectionError(ValueError):
 
 
 def _corrections_path(map_id: str) -> Path:
-    return _DATA_DIR / f"{map_id}_corrections.json"
+    return data_dir() / f"{map_id}_corrections.json"
 
 
 def _now() -> str:
@@ -288,7 +296,7 @@ def _load_corrections(map_id: str) -> list[dict[str, Any]]:
 
 
 def _save_corrections(map_id: str, corrections: list[dict[str, Any]]) -> None:
-    _DATA_DIR.mkdir(parents=True, exist_ok=True)
+    data_dir().mkdir(parents=True, exist_ok=True)
     _corrections_path(map_id).write_text(
         json.dumps(
             {
@@ -312,7 +320,7 @@ def _within_project(candidate: Path) -> bool:
     if not candidate.is_file():
         return False
     resolved = candidate.resolve()
-    for root in (_PROJECT_ROOT.resolve(), _DATA_DIR.resolve()):
+    for root in (_PROJECT_ROOT.resolve(), data_dir().resolve()):
         if root in resolved.parents:
             return True
     return False
@@ -543,6 +551,10 @@ def _replay(map_id: str, prune_suppressed: bool = True) -> MapDocument:
     # 人工可能改了门/墙/空间几何 → 重新推导，保证拓扑与几何一致；
     # 人工对连接体本身（traversable / accessible）的判定在下面重新叠加。
     doc.connectors = derive_connectors(doc).connectors
+    if map_id == "DEMO01" and not doc.is_real_place:
+        # Only the fictional example has simulated walkable doors.
+        for connector in doc.connectors:
+            connector.traversable = True
     for c in corrections:
         if c["target"]["type"] not in _DERIVED_TARGETS:
             continue

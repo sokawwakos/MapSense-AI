@@ -51,3 +51,11 @@ npm --prefix frontend run build
 - frontend/src 使用 [React](https://react.dev/)、[Three.js](https://threejs.org/) 和 [Vite](https://vite.dev/)。
 - backend/app 使用 [FastAPI](https://fastapi.tiangolo.com/)、[OpenCV](https://opencv.org/)、[Shapely](https://shapely.readthedocs.io/) 和 [NetworkX](https://networkx.org/)。
 - examples/library.json 为合成数据。第三方依赖遵循各自许可，完整清单见 frontend/package-lock.json 和 backend/requirements.txt。
+
+## 云端运行
+
+Docker 镜像包含同源前端和 FastAPI 后端。构建后运行单进程 app.site，默认端口 10000。Render 可使用 render.yaml 创建免费服务。不要把密钥写入镜像、Git 或前端。
+
+每位访客使用签名 Cookie 隔离上传和纠错。免费实例的文件系统会重置，请只使用可公开且允许上传的图纸并自行保留原件。需要跨重启保存时，请为 MAPSENSE_STORAGE 配置独立可写持久卷，并稳定保管 SESSION_SECRET。建议设置 PARSE_MAX_CONCURRENCY=1、MAX_PARSE_PIXELS=500000、PARSE_TIMEOUT_SECONDS=180。
+
+默认只使用地图规则问答和免密钥搜索源。示例图书馆中的三条连接仅为模拟通行。外部模型需确认赛事许可并配置服务端额度保护后再开启。

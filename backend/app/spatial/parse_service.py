@@ -22,6 +22,7 @@ import multiprocessing
 import time
 import re
 import threading
+from contextvars import copy_context
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -64,7 +65,7 @@ def _now() -> str:
 
 
 def uploads_dir() -> Path:
-    return maps_store._DATA_DIR / "uploads"
+    return maps_store.data_dir() / "uploads"
 
 
 def job_dir(map_id: str) -> Path:
@@ -255,7 +256,7 @@ def cancel_parse(map_id: str) -> dict[str, Any]:
             return job
         if job["status"] not in ("uploaded", "parsing", "building"):
             raise ParseError("当前任务没有正在执行的解析或草案计算")
-        event = _CANCEL_EVENTS.get(map_id)
+        event = _CANCEL_EVENTS.get(str(job_dir(map_id)))
         if event is not None:
             event.set()
         job["status"] = "cancelled"
@@ -269,7 +270,7 @@ def _run_parse(map_id: str, cancel_event: threading.Event | None = None) -> None
     """后台线程体：输入处置 → 解析（带超时）→ 写预览图与统计 → parsed / failed。"""
     with _JOB_LOCK:
         job = _read_job(map_id)
-        cancel_event = cancel_event or _CANCEL_EVENTS.setdefault(map_id, threading.Event())
+        cancel_event = cancel_event or _CANCEL_EVENTS.setdefault(str(job_dir(map_id)), threading.Event())
         if cancel_event.is_set() or job["status"] == "cancelled":
             return
         job["status"] = "parsing"
@@ -351,11 +352,11 @@ def start_parse(map_id: str) -> dict[str, Any]:
     with _JOB_LOCK:
         job = _read_job(_safe_id(map_id))
         if job["status"] in ("uploaded", "failed", "cancelled"):
-            _CANCEL_EVENTS[map_id] = threading.Event()
+            _CANCEL_EVENTS[str(job_dir(map_id))] = threading.Event()
             job["status"] = "parsing"
             job["error"] = None
             _write_job(job)
-            threading.Thread(target=_run_parse, args=(map_id, _CANCEL_EVENTS[map_id]), daemon=True).start()
+            threading.Thread(target=copy_context().run, args=(_run_parse, map_id, _CANCEL_EVENTS[str(job_dir(map_id))]), daemon=True).start()
         return job
 
 
@@ -472,7 +473,7 @@ def build_document(map_id: str) -> dict[str, Any]:
         fresh = _read_job(map_id)
         if fresh["status"] != "parsed":
             raise ParseError("任务状态已改变，请刷新后重试")
-        event = _CANCEL_EVENTS[map_id] = threading.Event()
+        event = _CANCEL_EVENTS[str(job_dir(map_id))] = threading.Event()
         fresh["status"] = "building"
         _write_job(fresh)
     try:

@@ -767,7 +767,37 @@ def sensory_ask(map_id: str, req: SensoryAskRequest) -> dict[str, object]:
 
     模型输出的 id 若不在真实数据中，直接判为不可回答（防虚构）。
     """
+    if not settings.has_api_key and not (settings.deepseek_model_enabled and settings.external_model_rules_confirmed and settings.deepseek_api_key):
+        return _map_answer(map_id,req)
     return _answer_with_client(map_id, req, AIClient(settings))
+
+
+def _map_answer(map_id: str, req: SensoryAskRequest):
+    import re
+    doc = _load(map_id)
+    p = sensory.perceive(doc,_observer_from(doc,req))
+    rooms = [s for s in doc.spaces if s.name]
+    q = req.question.strip().rstrip("？?")
+    hits = [s for s in rooms if s.name in q]
+    room = hits[0].id if len(hits)==1 else None
+    intent = "unsupported"
+    if re.fullmatch(r"(我|这里|当前位置)?(在哪里|在哪|是什么位置|是什么地方|是哪里)",q):
+        intent = "current"
+    elif re.fullmatch(r"(我|这里|我的|这儿)?(附近|周围|旁边|相邻)(有什么|有哪些空间|有哪些房间|是什么)",q):
+        intent = "neighbors"
+    elif room and re.search(r"预演|怎么去|怎么走|如何去|路线",q):
+        intent = "path"
+    elif room and re.search(r"在哪|方向|方位",q):
+        intent = "direction"
+    elif room and q in (hits[0].name,"介绍"+hits[0].name):
+        intent = "describe"
+    parsed = QaIntentResult(intent=intent,space_id=room if intent!="path" else None,
+                            to_space_id=room if intent=="path" else None)
+    result = spatial_qa.answer(doc,parsed,p,q)
+    if re.fullmatch(r"(这里|这层|这一层|本层|图书馆)?(有哪些房间|有哪些空间|有什么房间|有什么空间)",q):
+        result.update(grounded=True,intent="list",reason=None,speech="地图记录的空间有"+"、".join(s.name for s in rooms[:40])+"。" if rooms else "没有命名空间。")
+    result.update(ai_available=False,ai_status="local",perception=p)
+    return result
 
 
 @app.post("/api/voice/maps/{map_id}/ask")

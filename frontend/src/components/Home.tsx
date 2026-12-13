@@ -287,6 +287,7 @@ export function Home({ maps, mapsLoading, mapsError, onRefreshMaps }: Props) {
             </button>
           </div>
 
+          <button className="entry-card" style={{marginTop:12,width:"100%"}} onClick={()=>window.dispatchEvent(new Event("mapsense-guide"))}><Glyph name="assistant"/><span className="entry-title">AI 空间向导</span><span>Alt + Shift + V</span></button>
           <section className="home-section" aria-label="示例空间">
             <h2>示例空间</h2>
             {mapsLoading && !groups.length ? <p role="status">正在加载空间…</p> : groups.length === 0 ? (
@@ -310,7 +311,7 @@ export function Home({ maps, mapsLoading, mapsError, onRefreshMaps }: Props) {
           </section>
 
           <section className="home-section home-retrieval" aria-label="查找其他建筑">
-            <details><summary>找不到建筑？</summary><p>请上传已获授权的平面图（PNG、JPG、SVG 或 PDF）。</p></details>
+            <details><summary>找不到建筑？</summary><p>请上传已获授权且不含敏感信息的平面图（PNG、JPG、SVG 或 PDF）。</p></details>
           </section>
         </div>
       </div>

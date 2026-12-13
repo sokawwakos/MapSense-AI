@@ -804,7 +804,7 @@ export interface SensoryAnswer {
   observer_space_id?: string | null;
   ai_available?: boolean;
   /** AI 失败原因分类（F12）：服务侧问题不能显示成"数据不足" */
-  ai_status?: "answered" | "insufficient_data" | "unconfigured" | "request_failed" | "bad_model_output" | "unavailable";
+  ai_status?: "local" | "answered" | "insufficient_data" | "unconfigured" | "request_failed" | "bad_model_output" | "unavailable";
   model?: string;
   elapsed_ms?: number;
   parsed_intent?: Record<string, unknown>;

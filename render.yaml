@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: mapsense-ai-whu
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PARSE_MAX_CONCURRENCY
+        value: "1"
+      - key: MAX_PARSE_PIXELS
+        value: "500000"
+      - key: PARSE_TIMEOUT_SECONDS
+        value: "180"
+      - key: DEEPSEEK_MODEL_ENABLED
+        value: "false"
+      - key: DEEPSEEK_TOOLS_ENABLED
+        value: "false"

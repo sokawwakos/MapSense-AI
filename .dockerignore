@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!backend/
+backend/*
+!backend/app/
+!backend/requirements.txt
+!frontend/
+frontend/*
+!frontend/src/
+!frontend/package*.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/index.html
+!examples/
+**/__pycache__/
+**/.env*

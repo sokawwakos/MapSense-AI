@@ -161,7 +161,7 @@ function SpaceCard({ item }: { item: SpaceItem }) {
     <div className="space-card">
       <div className="space-card-name">{floor}</div>
       <div className="space-card-meta">
-        
+
         {item.isUpload && m.title+" · "}
         {`${m.counts.spaces} 个空间 / ${m.counts.connectors} 条候选连接`}
       </div>

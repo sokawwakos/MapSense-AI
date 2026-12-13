@@ -9,7 +9,7 @@ import { speak, stopSpeech, speechSupported } from "../lib/speech";
 import { useVoiceInput } from "../lib/useVoiceInput";
 import "./VoiceGuide.css";
 
-const intro = "输入场所或问题后按回车。按 Tab 可语音输入。可以说，去武大图书馆二楼，或问附近有什么。";
+const intro = "输入场所或问题后按回车。按 Tab 可语音输入。可以说，去模拟图书馆，或问附近有什么。";
 const label = (s: SpaceItem) => s.isUpload ? s.map.title + " " + s.floorLabel : spaceLabel(s);
 
 export default function VoiceGuide() {
@@ -85,7 +85,7 @@ export default function VoiceGuide() {
     };
     let found=lookup(query);
     const route=parseRoute(location.hash);
-    const map=route.name==="user"||route.name==="pro"?route.mapId:null;
+    const map=route.name==="user"||route.name==="pro"?route.mapId:(items.length===1?items[0].map.id:null);
     const cmd=normalize(query);
     const token=ticket.current;
     const active=()=>token===ticket.current && dialog.current?.open;

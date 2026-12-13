@@ -10,3 +10,5 @@ logs/
 data/
 *.log
 .vscode/
+
+frontend/.demo/

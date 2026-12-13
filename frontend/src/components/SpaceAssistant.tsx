@@ -218,7 +218,7 @@ export default function SpaceAssistant({ mapId, doc, onStatus, onHandoff }: Prop
             {answer.perspective === "target" && focusName ? (
               <span className="badge">目标：{focusName}</span>
             ) : null}
-            {answer.ai_available === false ? (
+            {answer.ai_status === "local" ? <span className="badge">地图规则问答 · 未调用模型</span> : answer.ai_available === false ? (
               <span className="badge err">AI 服务不可用（{answer.ai_status ?? "未知原因"}）</span>
             ) : null}
             {perception && !perception.has_scale ? (
